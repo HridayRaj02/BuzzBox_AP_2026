@@ -27,9 +27,8 @@ LEFT JOIN "EventCategory" ec ON ec."eventId" = e."id"
 LEFT JOIN "Category" c ON c."id" = ec."categoryId"
 LEFT JOIN "TicketType" tt ON tt."eventId" = e."id"
 WHERE e."status" = 'upcoming'
-  AND e."startDate" > CURRENT_TIMESTAMP
-GROUP BY e."id", e."name", e."startDate", e."endDate", e."status",
-         o."organizationName", v."name", v."city"
+AND e."startDate" > CURRENT_TIMESTAMP
+GROUP BY e."id", e."name", e."startDate", e."endDate", e."status",o."organizationName", v."name", v."city"
 ORDER BY e."startDate";
 
 
